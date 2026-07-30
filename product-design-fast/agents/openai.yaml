@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Design Fast"
+  short_description: "轻量迭代已有 HTML 与前端原型的组件、交互和布局"
+  default_prompt: "Use $product-design-fast to make a small, focused improvement to this existing frontend prototype."
