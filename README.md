@@ -16,7 +16,7 @@ Lightweight design feedback and focused edits for existing web, mobile app, and 
 
 ## Install
 
-需要私有仓库访问权限。
+本仓库已公开，可直接使用 Skills CLI 安装。
 
 ```bash
 npx skills add night-silence-z/skill-product-design-fast --skill ui-polish
