@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Design Fast"
+  short_description: "为已有网页、移动端和小程序原型提供局部设计建议与轻量修改"
+  default_prompt: "请用 $product-design-fast 在沿用现有设计的前提下，帮我调整这个原型的指定区域。"
