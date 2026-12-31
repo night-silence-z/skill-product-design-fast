@@ -1,39 +1,54 @@
 ---
 name: product-design-fast
-description: Make small, scoped changes to existing HTML or frontend prototypes with lightweight design validation. Use for routine component, interaction, copy, spacing, or layout iterations when the user wants a quick implementation pass. When both this skill and the full Product Design plugin could match an ordinary existing-prototype iteration, default to this skill. Do not use for pixel-perfect recreation, formal visual acceptance, public delivery, complex responsive work, multi-state design audits, or complete visual QA; use the full Product Design workflow instead. If the user explicitly names a skill, follow that choice.
+description: 为已有 Web、HTML、移动端或小程序原型提供局部设计建议或快速修改。适用于文案、组件、布局、交互微调和标注反馈。咨询只给建议；明确要求修改时再动手。新页面、整体改版、精确复刻和正式验收不走轻量流程。
+metadata:
+  version: "2.0.0"
 ---
 
-# Product Design Fast
+# Product Design Fast · V2
 
-Apply a focused design change to an existing frontend prototype without expanding the task into a full design workflow or exhaustive QA package.
+沿用已有设计，用最小改动解决眼前问题。遵守用户指定的技能、项目规范和操作权限。
 
-## Workflow
+## 先分清要建议还是要改
 
-1. Read the project instructions and identify the requested user-visible outcome.
-2. Inspect only the affected component, its direct styles, and the nearest relevant tests or callers. Expand scope only when a dependency blocks the requested change.
-3. Implement the smallest coherent change. Preserve unrelated layout, behavior, routes, assets, and design-system conventions.
-4. Run the narrowest available syntax, type, lint, build, or targeted test check that can catch breakage in the edited surface.
-5. If rendered behavior needs verification, perform at most one browser verification round. Exercise the primary path and one highest-risk branch or state.
-6. Report the changed files, checks run, and the limits of verification.
+- 「是不是太挤」「有更好的方案吗」：只读，指出具体原因，给一条优先建议，必要时给一个备选。不要改文件或启动实现。
+- 「帮我调一下」「按第二种改」：目标和预期明确就执行，不重复访谈。引用已选方案时只落实该方案。
+- 看上下文判断意图，不靠问号判断。只有歧义会明显改变效果或影响范围时，才问一个关键问题。
+- 新增页面、完整流程、整体改版交给项目的设计主流程。精确复刻、复杂多断点适配、正式验收或全面审查按对应完整标准处理。
+- 超出局部范围时说明原因，不自行扩大授权。发布、分享和部署不属于本流程。
 
-## Validation Budget
+## 找到参照，守住边界
 
-- Keep syntax or build validation and core behavior verification; do not skip them merely to stay fast.
-- Skip browser work when targeted automated checks fully cover the change or no runnable preview exists.
-- Treat one browser round as one focused inspection session, not repeated screenshot-and-fix loops.
-- Validate the main path plus one critical branch, such as an empty state, open/closed state, validation error, or narrow viewport. Choose the branch most likely to regress.
-- Do not generate multiple screenshots, a side-by-side visual report, `design-qa.md`, exhaustive breakpoint captures, or large QA asset sets unless the user explicitly requests them.
-- Do not claim pixel fidelity, full responsiveness, formal acceptance, or complete visual QA from this workflow.
+1. 读项目规则和相关设计说明。定位目标组件、直接样式和附近同类用法；有标注或截图时，核对目标状态与周边布局，只改指明的部分。
+2. 复用现有组件、字体层级、颜色变量、间距、圆角、图标和交互惯例。不为单处微调引入新体系、依赖或装饰。
+3. 改共享组件、全局样式或设计变量前先查调用范围。只改一处时，优先用现有变体、实例参数或局部样式，不改其他页面的默认值。
+4. 保留未指定的文案、数据、业务逻辑、路由和交互。范围外的问题只在确有影响时简短提示，不顺手重做。
 
-## Escalation
+## 按风险验证，仅用于实际修改
 
-Use the full Product Design plugin when the request requires any of the following:
+先选能发现本次改动引发问题的最小检查，如语法、类型、构建或定向测试。按最高相关风险选一档，不叠加流程：
 
-- Pixel-level or source-faithful recreation.
-- Formal visual acceptance or a blocking design QA gate.
-- Public sharing, publishing, or deployment.
-- Complex responsive behavior across several breakpoints.
-- Multi-state or multi-step design audits.
-- Complete visual QA with comparison artifacts or repeated capture-and-fix loops.
+| 档位 | 判断 | 验证 |
+|---|---|---|
+| L0 | 等宽短文案、同尺寸图标或颜色替换，无布局和行为风险 | 核对目标、引用及相关可读性；静态检查足够时免预览 |
+| L1 | 尺寸、间距、对齐、换行或可能溢出的文案变化 | 在目标尺寸和状态看一次实际呈现，核对改动及相邻元素 |
+| L2 | 弹窗、筛选、表单、状态切换或触控行为变化 | 一轮内验证主路径和一个高风险分支（如取消后恢复原筛选）；涉及布局时同时查看实际呈现 |
 
-If scope grows into one of these cases, stop the lightweight workflow, explain the reason, and continue with the full workflow only when the request authorizes that scope. Always honor an explicitly named skill over automatic routing.
+- 只做有用的检查。已有自动化证据覆盖目标时不重复；构建通过不能证明视觉正确。
+- 在授权范围内验证。没有可用预览或缺少必要权限时，用可行的替代检查，说明未验证项，不自行打开窗口。
+- 若发现本次引入的明显问题，修复后仅针对该问题复查一次。仍有问题就说明影响和下一步，不循环打磨，不将未通过项报为通过。
+
+## 局部自检，不输出检查表
+
+只看受影响的维度：重点是否突出、边缘是否对齐、间距和样式是否与同类一致、内容有无遮挡或截断、控件能否操作且反馈明确。
+
+移动 Web/H5、小程序和 App 沿用项目品牌与平台习惯。默认配合可用的 `mobile-design-system`，只读相关规范，Fast 仍是主技能。按改动选查，不遍历设备：
+
+- 固定栏或弹层：避开状态栏、胶囊和底部安全区，末项可滚到，键盘不挡关键操作。
+- 手势与输入：触控区域足够、不依赖悬停，弹层和页面不抢滚动，返回与关闭符合宿主习惯。
+- 文案和数值：有溢出风险时用长中文、金额或大数字检查窄屏换行与截断。
+- 关键交互：在本轮内检查反馈、打断恢复和减少动效时的结果；静态截图不能证明动效通过。纯静态微调不添加动画。
+
+## 交付
+
+先说用户能看到的变化，再简述涉及的文件、实际验证和剩余限制。默认不做多图对照、全端巡检或独立 QA 报告；不宣称像素级还原或正式验收。
