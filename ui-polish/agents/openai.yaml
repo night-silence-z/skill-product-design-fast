@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 精修与原型微调"
+  short_description: "沿用现有设计，微调页面布局、文案、组件和交互反馈"
+  default_prompt: "请用 $ui-polish 在沿用现有设计的前提下，帮我调整这个原型的指定区域。"

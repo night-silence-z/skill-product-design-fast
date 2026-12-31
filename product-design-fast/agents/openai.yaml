@@ -1,4 +1,6 @@
 interface:
-  display_name: "Product Design Fast"
-  short_description: "为已有网页、移动端和小程序原型提供局部设计建议与轻量修改"
-  default_prompt: "请用 $product-design-fast 在沿用现有设计的前提下，帮我调整这个原型的指定区域。"
+  display_name: "UI 精修与原型微调（旧名兼容）"
+  short_description: "兼容旧调用，使用 ui-polish 的当前规则"
+  default_prompt: "请使用 $product-design-fast 将本次请求交给 $ui-polish，沿用已确认的范围。"
+policy:
+  allow_implicit_invocation: false
